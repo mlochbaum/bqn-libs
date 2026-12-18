@@ -142,7 +142,10 @@ qr ← {
 }
 
 # Default implementations
-Inverse ← qr.Inverse qr.Decompose
+Inverse ← {
+  I ← qr.Inverse qr.Decompose  # Requires ≥´≢𝕩
+  !2==𝕩 ⋄ <´∘≢◶⟨I, I⌾⍉⟩ 𝕩
+}
 Solve ← qr.Decompose ⊸ qr.Solve
 Determinant ← (⊢×=∧3⊸≥)´∘≢◶⟨
   lup.Determinant lup.Decompose
